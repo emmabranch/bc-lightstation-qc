@@ -5,24 +5,32 @@
 
 /*-- scss:rules --*/
 
-/* ---------- Project colours: Deep ocean ---------- */
+/* ---------- Project colours: Beacon ochre, Pop hero style ---------- */
 :root {
-  --eb-accent: #1f5f99;
-  --eb-accent-2: #4aa3df;
-  --eb-accent-light: #8ccaf2;
-  --eb-hero-glow: rgba(74, 163, 223, 0.22);
-  --eb-hero-shade: 8, 20, 32;
+  --eb-accent: #8A5300;
+  --eb-accent-2: #F9AD1E;
+  --eb-accent-light: #FA9600;
+  --eb-pop: #F9AD1E;
+  --eb-hero-glow: rgba(255, 255, 255, 0.25);
+  /* Pop hero style: hero in the bright pop colour, ink text, main accent words, ink button */
+  --eb-hero-shade: 249, 173, 30;
+  --eb-hero-ink: #111111;
+  --eb-hero-accent: var(--eb-accent);
+  --eb-hero-btn: #111111;
+  --eb-hero-btn-ink: #F3EEE3;
+  --eb-hero-btn-shadow: #111111;
+  --eb-stripe: var(--eb-accent);
 }
 
 /* ---------- Spacing ---------- */
 h3 { margin-top: 1.8rem; }
 html { scroll-padding-top: 70px; }
 
-/* ---------- Stat boxes: ocean blues, tomato for the heatwave peak ---------- */
-.stat-box:nth-child(1) { border-top-color: #1f5f99; }
-.stat-box:nth-child(2) { border-top-color: #4aa3df; }
-.stat-box:nth-child(3) { border-top-color: #0f3b63; }
-.stat-box:nth-child(4) { border-top-color: #8ccaf2; }
+/* ---------- Stat boxes: ochre, gold, ink, and orange; tomato for the heatwave peak ---------- */
+.stat-box:nth-child(1) { border-top-color: #8A5300; }
+.stat-box:nth-child(2) { border-top-color: #F9AD1E; }
+.stat-box:nth-child(3) { border-top-color: #111111; }
+.stat-box:nth-child(4) { border-top-color: #FA9600; }
 .stat-box:nth-child(5) { border-top-color: #FF5A36; }
 .stat-row.lift { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 900px) {
@@ -52,3 +60,8 @@ main .leaflet-container { box-shadow: 6px 6px 0 #111111; }
 
 /* ---------- Folded code ---------- */
 details.code-fold summary { color: #5A544A; font-size: 0.9rem; font-family: "Space Mono", monospace; }
+
+/* ---------- Pop hero: let the anomaly stripes show their true red and blue on the right ---------- */
+.hero-full::before {
+  background: linear-gradient(100deg, rgba(var(--eb-hero-shade), 0.97) 0%, rgba(var(--eb-hero-shade), 0.9) 48%, rgba(var(--eb-hero-shade), 0.06) 100%);
+}
