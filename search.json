@@ -28,6 +28,90 @@
     "text": "What I’d do next\n\nAdd a climatology test (QARTOD’s seasonal range check) using the 1991 to 2020 monthly statistics.\nCompare my flags with the Python ioos_qc package on the same data.\nExtend the QC to salinity.\nAsk the data provider whether the whole-degree periods are already known and documented."
   },
   {
+    "objectID": "heatwave.html",
+    "href": "heatwave.html",
+    "title": "The 2014 to 2016 marine heatwave",
+    "section": "",
+    "text": "An anomaly is the difference from a station’s 1991 to 2020 average for that calendar month. Removing the seasonal cycle this way makes unusual warmth stand out. Only PASS and NOT_EVALUATED values are used."
+  },
+  {
+    "objectID": "heatwave.html#explore-by-year",
+    "href": "heatwave.html#explore-by-year",
+    "title": "The 2014 to 2016 marine heatwave",
+    "section": "Explore by year",
+    "text": "Explore by year\nChoose a year at the top right to see each station’s annual mean anomaly. Click or tap a station for its monthly record, with 2014 to 2016 shaded.\n\n\nShow code\nsource(\"R/05_interactive_map.R\")\nbuild_interactive_map()"
+  },
+  {
+    "objectID": "heatwave.html#month-by-month",
+    "href": "heatwave.html#month-by-month",
+    "title": "The 2014 to 2016 marine heatwave",
+    "section": "Month by month",
+    "text": "Month by month\n\n\n\nMonthly SST anomaly, 2013 to 2017"
+  },
+  {
+    "objectID": "heatwave.html#all-stations-at-a-glance",
+    "href": "heatwave.html#all-stations-at-a-glance",
+    "title": "The 2014 to 2016 marine heatwave",
+    "section": "All stations at a glance",
+    "text": "All stations at a glance\n\n\n\nStation by month, north at top\n\n\nAt nearly every station, 2013 and early 2014 were close to normal, with a cool spell in early 2014. From around autumn 2014, warm anomalies appeared almost everywhere at once. They were strongest in the winter of 2014 to 2015, reaching about +3 °C at McInnes Island, and persisted through 2015 and into 2016, with another strong warm spell in spring 2016. Most stations were back near normal by early 2017, after a final warm month in November 2016.\nThe three Strait of Georgia stations (Chrome Island, Entrance Island, and Departure Bay) warmed as well, but more patchily, with some near-normal or cool months in mid-to-late 2015. That’s a pattern I’d want to look into further rather than explain from this figure alone.\nWhite cells are months with fewer than 15 valid daily values, which I excluded rather than average from too few samples."
+  },
+  {
+    "objectID": "heatwave.html#why-it-matters-for-salmon",
+    "href": "heatwave.html#why-it-matters-for-salmon",
+    "title": "The 2014 to 2016 marine heatwave",
+    "section": "Why it matters for salmon",
+    "text": "Why it matters for salmon\nThe lightstation record shows ocean conditions only, but those conditions matter for salmon. DFO’s review of 2015 described the Northeast Pacific warm anomaly at its peak that summer and reported on its effects on marine ecosystems and fish, including Pacific salmon (Chandler, King, and Perry, 2016). The timing in my heatmap, with coastal stations turning warm from autumn 2014, is consistent with Bond et al. (2015), who describe the offshore anomaly reaching coastal waters during 2014.\nMy BC Salmon Explorer app shows salmon data for this same coast. This project does not test any link between ocean temperature and salmon; it provides quality-controlled temperature data that could support that kind of analysis."
+  },
+  {
+    "objectID": "heatwave.html#references",
+    "href": "heatwave.html#references",
+    "title": "The 2014 to 2016 marine heatwave",
+    "section": "References",
+    "text": "References\n\nBond, N. A., Cronin, M. F., Freeland, H., and Mantua, N. (2015). Causes and impacts of the 2014 warm anomaly in the NE Pacific. Geophysical Research Letters, 42(9), 3414–3420. https://doi.org/10.1002/2015GL063306\nChandler, P. C., King, S. A., and Perry, R. I. (Eds.) (2016). State of the physical, biological and selected fishery resources of Pacific Canadian marine ecosystems in 2015. Canadian Technical Report of Fisheries and Aquatic Sciences 3179. https://waves-vagues.dfo-mpo.gc.ca/Library/365564.pdf"
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "The data and outputs",
+    "section": "",
+    "text": "The British Columbia Shore Station Oceanographic Program (BCSOP) has collected daily sea surface temperature and salinity at BC lightstations since 1914. Samples are taken by bucket, near daytime high tide, using the same method for decades so the record stays consistent. CIOOS Pacific serves the data through ERDDAP, a data server where every request is a URL.\nI retrieved daily temperature from 1991 onward with the rerddap package and logged the exact request.\nShow code\nlibrary(rerddap)\ninfo_obj &lt;- info(\"BCSOP_daily\", url = \"https://data.cioospacific.ca/erddap/\")\nraw &lt;- tabledap(info_obj,\n                fields = c(\"profile\", \"latitude\", \"longitude\", \"time\", \"TEMPTC01\"),\n                \"time&gt;=1991-01-01\",\n                url = \"https://data.cioospacific.ca/erddap/\")\nI kept the 12 stations with at least 80% daily coverage over 1991 to 2020, the current climate normal period. That matches the number of stations the program says are currently active. Five stations with shorter records were excluded."
+  },
+  {
+    "objectID": "data.html#outputs-and-metadata",
+    "href": "data.html#outputs-and-metadata",
+    "title": "The data and outputs",
+    "section": "Outputs and metadata",
+    "text": "Outputs and metadata\n\n\n\n\n\n\n\nFile\nContents\n\n\n\n\nbc_lightstation_sst_qc.nc\nNetCDF: temperature plus five QC flag variables\n\n\nbc_lightstation_sst_qc.csv\nThe same data, one row per station-day\n\n\ndata_dictionary.csv\nVariable definitions, units, CF standard names, and allowed values\n\n\n\nTwo metadata conventions do different jobs:\n\nCF conventions describe what the numbers are: units, standard names, and how coordinates and flags link to data.\nACDD describes the dataset: title, summary, creator, licence, and coverage. These are the attributes catalogues harvest for discovery.\n\nThe NetCDF uses the CF “orthogonal multidimensional” layout for time series, where every station shares one time axis. Each flag variable uses a CF standard name such as spike_test_quality_flag, and the temperature variable lists them in ancillary_variables.\nI checked the file with the IOOS Compliance Checker. It passes all CF-1.8 checks. For ACDD-1.3, the only remaining items are four optional vertical attributes. I left these out on purpose: the data are surface samples with no depth variable, and adding them without one triggers a different warning. The full report is in docs/compliance_report.txt."
+  },
+  {
+    "objectID": "data.html#how-to-reproduce",
+    "href": "data.html#how-to-reproduce",
+    "title": "The data and outputs",
+    "section": "How to reproduce",
+    "text": "How to reproduce\nThe full workflow is on GitHub. From the repository folder:\nRscript tests/test_qartod.R      # unit tests for the QC functions\nRscript R/01_download.R          # retrieve data from CIOOS Pacific ERDDAP\nRscript R/02_qc.R                # run QARTOD tests, write QC summary and plots\nRscript R/03_write_outputs.R     # NetCDF, CSV, and data dictionary\nRscript R/04_map.R               # animated map and heatmap\nRscript R/06_banner.R            # banner stripes for this page\nRscript R/07_surveillance.R      # CUSUM and missingness checks\ncompliance-checker --test=cf:1.8 --test=acdd:1.3 data/output/bc_lightstation_sst_qc.nc\nquarto render                    # this site, including the interactive map\nR/05_interactive_map.R has no separate step: it runs automatically during quarto render, which builds the interactive map on the Heatwave page."
+  },
+  {
+    "objectID": "data.html#data-code-and-licence",
+    "href": "data.html#data-code-and-licence",
+    "title": "The data and outputs",
+    "section": "Data, code, and licence",
+    "text": "Data, code, and licence\n\nArchived release: Zenodo, doi.org/10.5281/zenodo.24326157\nSource data: British Columbia Shore Station Oceanographic Program, Institute of Ocean Sciences, Fisheries and Oceans Canada, via CIOOS Pacific. Contains information licensed under the Open Government Licence - Canada.\nBasemaps: Natural Earth (animated map); Esri World Gray Canvas (interactive map).\nCode: MIT licence. Derived data: CC-BY-4.0."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "BC lightstation sea temperatures. Checked, documented, and mapped.",
+    "section": "",
+    "text": "Personal data project by Emma Branch · R · Quarto · CIOOS open data\n\n\nQuality control, metadata, and the 2014 to 2016 marine heatwave, using daily data from British Columbia’s lightstations and the ocean observing community’s own standards.\nExplore the heatwave map How I did it\nBackground: coast-wide average sea surface temperature anomaly at 12 lightstations, one stripe per month, January 1991 to August 2026. Red is warmer than the 1991 to 2020 average and blue is cooler.\n12\nlightstations with 80% or more coverage of 1991 to 2020\n\n\n140,705\ndaily observations, 1991 to 2026\n\n\n4\nQARTOD tests, tuned and unit-tested\n\n\n1.1%\nof values flagged SUSPECT or FAIL; none altered\n\n\n+2.9°C\npeak monthly anomaly (McInnes Island, February 2015)"
+  },
+  {
+    "objectID": "index.html#why-i-did-this",
+    "href": "index.html#why-i-did-this",
+    "title": "BC lightstation sea temperatures. Checked, documented, and mapped.",
+    "section": "Why I did this",
+    "text": "Why I did this\nI’m an epidemiologist and data analyst, which mostly means I spend my time on the part of research nobody sees: cleaning, documenting, and looking after data so other people can actually trust it. I wanted to see how the ocean observing community deals with the same headaches, so I took an open dataset from CIOOS Pacific and worked through it using the community’s own standards for quality control and metadata.\nThe project has five parts:\n\nQuality control using tests from the IOOS QARTOD manuals\nDocumentation as a CF and ACDD compliant NetCDF file, a CSV, and a data dictionary\nAnalysis of the 2014 to 2016 northeast Pacific marine heatwave, as seen at BC lightstations\nA reproducible workflow in R, archived with a DOI\nAn epidemiologist’s view: outbreak-detection methods applied to the heatwave, and a check for bias from missing data\n\nAlong the way I kept notes on what I learned."
+  },
+  {
     "objectID": "quality-control.html",
     "href": "quality-control.html",
     "title": "Quality control",
@@ -56,87 +140,31 @@
     "text": "What the flags caught\n\n\nShow code\ntest_labels &lt;- c(qc_aggregate = \"Aggregate (worst of the four)\", qc_gross_range = \"Gross range\",\n                 qc_spike = \"Spike\", qc_rate_of_change = \"Rate of change\", qc_flat_line = \"Flat line\")\nreadr::read_csv(\"data/processed/qc_summary.csv\", show_col_types = FALSE) |&gt;\n  dplyr::mutate(test = factor(test_labels[test], levels = test_labels)) |&gt;\n  dplyr::arrange(test) |&gt;\n  dplyr::select(Test = test, PASS, SUSPECT, FAIL, NOT_EVALUATED, MISSING) |&gt;\n  knitr::kable(format.args = list(big.mark = \",\"))\n\n\n\n\n\n\n\n\n\n\n\n\n\nTest\nPASS\nSUSPECT\nFAIL\nNOT_EVALUATED\nMISSING\n\n\n\n\nAggregate (worst of the four)\n139,186\n1,484\n35\n0\n12,528\n\n\nGross range\n140,705\n0\n0\n0\n12,528\n\n\nSpike\n132,853\n231\n3\n7,618\n12,528\n\n\nRate of change\n134,727\n951\n0\n5,027\n12,528\n\n\nFlat line\n140,311\n362\n32\n0\n12,528\n\n\n\n\n\n\n\n\nRace Rocks, 2014 to 2016, coloured by aggregate flag\n\n\nAbout 1% of values were flagged: 1,484 SUSPECT and 35 FAIL out of roughly 140,700 observations. Two findings stood out:\n\nA value checked against a second variable. At Nootka Point on 30 March 2022, temperature dropped to 4.6 °C between 9.5 and 11.3. A cold freshwater pulse could in theory cause that, but salinity rose that day rather than falling, so I kept the FAIL.\nRecording precision varies. Values are normally recorded to 0.1 °C, so about 10% should be whole numbers by chance. In some station-years it was 30% to 65% (Egg Island 2004 to 2005, Chrome Island 2008 to 2011, Race Rocks 2009, and Nootka Point 1994 to 1995). This suggests periods of whole-degree recording, and it explains several flat-line flags. I didn’t alter any values; I documented it as a known issue so users can decide how to treat those periods."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "BC lightstation sea temperatures. Checked, documented, and mapped.",
+    "objectID": "epidemiology.html",
+    "href": "epidemiology.html",
+    "title": "An epidemiologist’s view",
     "section": "",
-    "text": "Personal data project by Emma Branch · R · Quarto · CIOOS open data\n\n\nQuality control, metadata, and the 2014 to 2016 marine heatwave, using daily data from British Columbia’s lightstations and the ocean observing community’s own standards.\nExplore the heatwave map How I did it\nBackground: coast-wide average sea surface temperature anomaly at 12 lightstations, one stripe per month, January 1991 to August 2026. Red is warmer than the 1991 to 2020 average and blue is cooler.\n12\nlightstations with 80% or more coverage of 1991 to 2020\n\n\n140,705\ndaily observations, 1991 to 2026\n\n\n4\nQARTOD tests, tuned and unit-tested\n\n\n1.1%\nof values flagged SUSPECT or FAIL; none altered\n\n\n+2.9°C\npeak monthly anomaly (McInnes Island, February 2015)"
+    "text": "My day job is epidemiology, so I tried two methods from public health on this data: one for spotting outbreaks early, and one for checking whether missing data could bias the results."
   },
   {
-    "objectID": "index.html#why-i-did-this",
-    "href": "index.html#why-i-did-this",
-    "title": "BC lightstation sea temperatures. Checked, documented, and mapped.",
-    "section": "Why I did this",
-    "text": "Why I did this\nI’m an epidemiologist and data analyst, which mostly means I spend my time on the part of research nobody sees: cleaning, documenting, and looking after data so other people can actually trust it. I wanted to see how the ocean observing community deals with the same headaches, so I took an open dataset from CIOOS Pacific and worked through it using the community’s own standards for quality control and metadata.\nThe project has four parts:\n\nQuality control using tests from the IOOS QARTOD manuals\nDocumentation as a CF and ACDD compliant NetCDF file, a CSV, and a data dictionary\nAnalysis of the 2014 to 2016 northeast Pacific marine heatwave, as seen at BC lightstations\nA reproducible workflow in R, archived with a DOI\n\nAlong the way I kept notes on what I learned."
+    "objectID": "epidemiology.html#outbreak-detection-for-the-ocean",
+    "href": "epidemiology.html#outbreak-detection-for-the-ocean",
+    "title": "An epidemiologist’s view",
+    "section": "Outbreak detection, for the ocean",
+    "text": "Outbreak detection, for the ocean\nDisease surveillance systems watch weekly case counts and raise an alarm when they rise above what’s expected. A common method is the CUSUM (cumulative sum) chart: it adds up how far each week sits above normal, and sounds an alarm when the running total passes a threshold. Small excesses that persist add up; one odd week doesn’t.\nI applied the same method to weekly sea temperature anomalies at each lightstation, using 1991 to 2012 as the “normal” period. I then compared the alarm dates with the standard oceanographic definition of a marine heatwave: at least 5 days in a row above the 90th percentile for that time of year (Hobday et al., 2016).\n\n\nTiming: across the 12 stations, the first CUSUM alarm of the 2014 to 2016 heatwave came a median of 2.5 days before the first marine heatwave day, ranging from 35 days after to 83 days before.\nAlarm rate: before 2013, the CUSUM raised a median of 1.4 alarms per station per year. From June 2014 to December 2016, it raised 7.7 per year.\nFalse alarms: the alarms before 2013 are the method’s background rate. Public health surveillance has the same trade-off: a lower threshold catches outbreaks sooner but raises more false alarms.\n\nSo the two methods, built for very different problems, broadly agree on when the heatwave arrived. The CUSUM’s alarm rate also rises clearly during the heatwave, without being told anything about heatwaves. It isn’t a replacement for the Hobday definition, which is designed for marine heatwaves and is the standard in the field.\n\n\n\n\n\n\n\n\n\n\n\n\nStation\nFirst heatwave day\nFirst CUSUM alarm\nAlarms per year, before 2013\nAlarms per year, Jun 2014 to Dec 2016\n\n\n\n\nAmphitrite Point\n02 Oct 2014\n29 Sep 2014\n1.4\n7.8\n\n\nBonilla Island\n15 Oct 2014\n27 Oct 2014\n1.6\n6.8\n\n\nChrome Island\n03 Aug 2014\n18 Aug 2014\n0.8\n2.3\n\n\nDeparture Bay (PBS)\n24 Aug 2014\n02 Jun 2014\n1.1\n8.5\n\n\nEgg Island\n08 Aug 2014\n28 Jul 2014\n1.5\n9.9\n\n\nEntrance Island\n03 Oct 2014\n15 Sep 2014\n0.8\n4.8\n\n\nKains Island\n05 Oct 2014\n06 Oct 2014\n1.6\n8.1\n\n\nLangara Island\n07 Jul 2014\n11 Aug 2014\n1.6\n7.2\n\n\nMcInnes Island\n15 Oct 2014\n13 Oct 2014\n1.4\n12.0\n\n\nNootka Point\n23 Aug 2014\n23 Jun 2014\n1.3\n7.6\n\n\nPine Island\n04 Nov 2014\n01 Sep 2014\n1.7\n17.4\n\n\nRace Rocks\n25 Oct 2014\n03 Nov 2014\n1.4\n5.9\n\n\n\n\n\nSettings: weekly means from weeks with at least 4 valid days, standardised against 1991 to 2012; reference value k = 0.5 and threshold h = 4 standard deviations, with the sum reset after each alarm. The code is in R/07_surveillance.R."
   },
   {
-    "objectID": "data.html",
-    "href": "data.html",
-    "title": "The data and outputs",
-    "section": "",
-    "text": "The British Columbia Shore Station Oceanographic Program (BCSOP) has collected daily sea surface temperature and salinity at BC lightstations since 1914. Samples are taken by bucket, near daytime high tide, using the same method for decades so the record stays consistent. CIOOS Pacific serves the data through ERDDAP, a data server where every request is a URL.\nI retrieved daily temperature from 1991 onward with the rerddap package and logged the exact request.\nShow code\nlibrary(rerddap)\ninfo_obj &lt;- info(\"BCSOP_daily\", url = \"https://data.cioospacific.ca/erddap/\")\nraw &lt;- tabledap(info_obj,\n                fields = c(\"profile\", \"latitude\", \"longitude\", \"time\", \"TEMPTC01\"),\n                \"time&gt;=1991-01-01\",\n                url = \"https://data.cioospacific.ca/erddap/\")\nI kept the 12 stations with at least 80% daily coverage over 1991 to 2020, the current climate normal period. That matches the number of stations the program says are currently active. Five stations with shorter records were excluded."
+    "objectID": "epidemiology.html#could-missing-data-bias-the-maps",
+    "href": "epidemiology.html#could-missing-data-bias-the-maps",
+    "title": "An epidemiologist’s view",
+    "section": "Could missing data bias the maps?",
+    "text": "Could missing data bias the maps?\nThe heatwave maps leave out any station-month with fewer than 15 valid daily values. In epidemiology, missing data are only harmless if they’re missing for reasons unrelated to what you’re measuring. If cold-water months were more often incomplete, for example, the maps would look warmer than reality.\n\nExcluded months: 6.1% of station-months were excluded during the heatwave (September 2014 to June 2016), compared with 4.6% at other times (Fisher’s exact test, p = 0.29).\nWarm months: each 1 °C of anomaly changed the odds of a month being excluded by a factor of 1.16 (95% CI 0.88 to 1.53), allowing for differences between stations.\nQC flags: 1.1% of values were flagged SUSPECT or FAIL during the heatwave, compared with 1.1% at other times, so the QC tests weren’t removing unusual warm values.\n\nThere’s no clear sign that excluded months cluster in warm or cool periods. The check has limits: months with no values at all have no temperature to compare, so they can’t be tested this way."
   },
   {
-    "objectID": "data.html#outputs-and-metadata",
-    "href": "data.html#outputs-and-metadata",
-    "title": "The data and outputs",
-    "section": "Outputs and metadata",
-    "text": "Outputs and metadata\n\n\n\n\n\n\n\nFile\nContents\n\n\n\n\nbc_lightstation_sst_qc.nc\nNetCDF: temperature plus five QC flag variables\n\n\nbc_lightstation_sst_qc.csv\nThe same data, one row per station-day\n\n\ndata_dictionary.csv\nVariable definitions, units, CF standard names, and allowed values\n\n\n\nTwo metadata conventions do different jobs:\n\nCF conventions describe what the numbers are: units, standard names, and how coordinates and flags link to data.\nACDD describes the dataset: title, summary, creator, licence, and coverage. These are the attributes catalogues harvest for discovery.\n\nThe NetCDF uses the CF “orthogonal multidimensional” layout for time series, where every station shares one time axis. Each flag variable uses a CF standard name such as spike_test_quality_flag, and the temperature variable lists them in ancillary_variables.\nI checked the file with the IOOS Compliance Checker. It passes all CF-1.8 checks. For ACDD-1.3, the only remaining items are four optional vertical attributes. I left these out on purpose: the data are surface samples with no depth variable, and adding them without one triggers a different warning. The full report is in docs/compliance_report.txt."
-  },
-  {
-    "objectID": "data.html#how-to-reproduce",
-    "href": "data.html#how-to-reproduce",
-    "title": "The data and outputs",
-    "section": "How to reproduce",
-    "text": "How to reproduce\nThe full workflow is on GitHub. From the repository folder:\nRscript tests/test_qartod.R      # unit tests for the QC functions\nRscript R/01_download.R          # retrieve data from CIOOS Pacific ERDDAP\nRscript R/02_qc.R                # run QARTOD tests, write QC summary and plots\nRscript R/03_write_outputs.R     # NetCDF, CSV, and data dictionary\nRscript R/04_map.R               # animated map and heatmap\nRscript R/06_banner.R            # banner stripes for this page\ncompliance-checker --test=cf:1.8 --test=acdd:1.3 data/output/bc_lightstation_sst_qc.nc\nquarto render                    # this site, including the interactive map\nR/05_interactive_map.R has no separate step: it runs automatically during quarto render, which builds the interactive map on the Heatwave page."
-  },
-  {
-    "objectID": "data.html#data-code-and-licence",
-    "href": "data.html#data-code-and-licence",
-    "title": "The data and outputs",
-    "section": "Data, code, and licence",
-    "text": "Data, code, and licence\n\nArchived release: Zenodo, doi.org/10.5281/zenodo.24326157\nSource data: British Columbia Shore Station Oceanographic Program, Institute of Ocean Sciences, Fisheries and Oceans Canada, via CIOOS Pacific. Contains information licensed under the Open Government Licence - Canada.\nBasemaps: Natural Earth (animated map); Esri World Gray Canvas (interactive map).\nCode: MIT licence. Derived data: CC-BY-4.0."
-  },
-  {
-    "objectID": "heatwave.html",
-    "href": "heatwave.html",
-    "title": "The 2014 to 2016 marine heatwave",
-    "section": "",
-    "text": "An anomaly is the difference from a station’s 1991 to 2020 average for that calendar month. Removing the seasonal cycle this way makes unusual warmth stand out. Only PASS and NOT_EVALUATED values are used."
-  },
-  {
-    "objectID": "heatwave.html#explore-by-year",
-    "href": "heatwave.html#explore-by-year",
-    "title": "The 2014 to 2016 marine heatwave",
-    "section": "Explore by year",
-    "text": "Explore by year\nChoose a year at the top right to see each station’s annual mean anomaly. Click or tap a station for its monthly record, with 2014 to 2016 shaded.\n\n\nShow code\nsource(\"R/05_interactive_map.R\")\nbuild_interactive_map()"
-  },
-  {
-    "objectID": "heatwave.html#month-by-month",
-    "href": "heatwave.html#month-by-month",
-    "title": "The 2014 to 2016 marine heatwave",
-    "section": "Month by month",
-    "text": "Month by month\n\n\n\nMonthly SST anomaly, 2013 to 2017"
-  },
-  {
-    "objectID": "heatwave.html#all-stations-at-a-glance",
-    "href": "heatwave.html#all-stations-at-a-glance",
-    "title": "The 2014 to 2016 marine heatwave",
-    "section": "All stations at a glance",
-    "text": "All stations at a glance\n\n\n\nStation by month, north at top\n\n\nAt nearly every station, 2013 and early 2014 were close to normal, with a cool spell in early 2014. From around autumn 2014, warm anomalies appeared almost everywhere at once. They were strongest in the winter of 2014 to 2015, reaching about +3 °C at McInnes Island, and persisted through 2015 and into 2016, with another strong warm spell in spring 2016. Most stations were back near normal by late 2016.\nThe three Strait of Georgia stations (Chrome Island, Entrance Island, and Departure Bay) warmed as well, but more patchily, with some near-normal or cool months in mid-to-late 2015. That’s a pattern I’d want to look into further rather than explain from this figure alone.\nWhite cells are months with fewer than 15 valid daily values, which I excluded rather than average from too few samples."
-  },
-  {
-    "objectID": "heatwave.html#why-it-matters-for-salmon",
-    "href": "heatwave.html#why-it-matters-for-salmon",
-    "title": "The 2014 to 2016 marine heatwave",
-    "section": "Why it matters for salmon",
-    "text": "Why it matters for salmon\nThe lightstation record shows ocean conditions only, but those conditions matter for salmon. DFO’s review of 2015 described the Northeast Pacific warm anomaly at its peak that summer and reported on its effects on marine ecosystems and fish, including Pacific salmon (Chandler, King, and Perry, 2016). The timing in my heatmap, with coastal stations turning warm from autumn 2014, is consistent with Bond et al. (2015), who describe the offshore anomaly reaching coastal waters during 2014.\nMy BC Salmon Explorer app shows salmon data for this same coast. This project does not test any link between ocean temperature and salmon; it provides quality-controlled temperature data that could support that kind of analysis."
-  },
-  {
-    "objectID": "heatwave.html#references",
-    "href": "heatwave.html#references",
-    "title": "The 2014 to 2016 marine heatwave",
-    "section": "References",
-    "text": "References\n\nBond, N. A., Cronin, M. F., Freeland, H., and Mantua, N. (2015). Causes and impacts of the 2014 warm anomaly in the NE Pacific. Geophysical Research Letters, 42(9), 3414–3420. https://doi.org/10.1002/2015GL063306\nChandler, P. C., King, S. A., and Perry, R. I. (Eds.) (2016). State of the physical, biological and selected fishery resources of Pacific Canadian marine ecosystems in 2015. Canadian Technical Report of Fisheries and Aquatic Sciences 3179. https://waves-vagues.dfo-mpo.gc.ca/Library/365564.pdf"
+    "objectID": "epidemiology.html#reference",
+    "href": "epidemiology.html#reference",
+    "title": "An epidemiologist’s view",
+    "section": "Reference",
+    "text": "Reference\n\nHobday, A. J., et al. (2016). A hierarchical approach to defining marine heatwaves. Progress in Oceanography, 141, 227–238. https://doi.org/10.1016/j.pocean.2015.12.014"
   }
 ]

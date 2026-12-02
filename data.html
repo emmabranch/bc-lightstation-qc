@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2de49f11689f7a71af2a661e3ceb98ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-43cc27f03f152229ba995ed0ee279243.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-2de49f11689f7a71af2a661e3ceb98ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f2a708423a035e34716cf876614337e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c1176046e7d900c145966f18cbc687a8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f2a708423a035e34716cf876614337e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -154,6 +154,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li class="nav-item">
     <a class="nav-link" href="./heatwave.html"> 
 <span class="menu-text">Heatwave</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./epidemiology.html"> 
+<span class="menu-text">Epidemiologist’s view</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./learned.html"> 
@@ -264,8 +268,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/03_write_outputs.R     <span class="co"># NetCDF, CSV, and data dictionary</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/04_map.R               <span class="co"># animated map and heatmap</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/06_banner.R            <span class="co"># banner stripes for this page</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">compliance-checker</span> <span class="at">--test</span><span class="op">=</span>cf:1.8 <span class="at">--test</span><span class="op">=</span>acdd:1.3 data/output/bc_lightstation_sst_qc.nc</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render                    <span class="co"># this site, including the interactive map</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/07_surveillance.R      <span class="co"># CUSUM and missingness checks</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">compliance-checker</span> <span class="at">--test</span><span class="op">=</span>cf:1.8 <span class="at">--test</span><span class="op">=</span>acdd:1.3 data/output/bc_lightstation_sst_qc.nc</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render                    <span class="co"># this site, including the interactive map</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>R/05_interactive_map.R</code> has no separate step: it runs automatically during <code>quarto render</code>, which builds the interactive map on the <a href="./heatwave.html">Heatwave</a> page.</p>
 </section>
 <section id="data-code-and-licence" class="level2">
