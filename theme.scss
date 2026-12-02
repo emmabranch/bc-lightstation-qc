@@ -49,14 +49,18 @@ html { scroll-padding-top: 70px; }
 
 /* ---------- Figures and tables: white panels with an ink outline ---------- */
 main img.img-fluid {
-  background: #ffffff;
+  background: #F3EEE3;   /* the charts are drawn on paper, so the panel matches */
   border: 2px solid #111111;
   padding: 10px;
   box-shadow: 4px 4px 0 #111111;
 }
 main .leaflet-container { box-shadow: 6px 6px 0 #111111; }
-.table { background: #ffffff; border: 2px solid #111111; font-size: 0.95rem; }
-.table thead th { background: #F3EEE3; }
+.table { background: #F3EEE3; --bs-table-bg: #F3EEE3; border: 2px solid #111111; font-size: 0.95rem; }
+.table thead th { background: #F9AD1E; border-bottom: 2px solid #111111; }   /* the project pop colour */
+/* No grey zebra stripes: paper rows with thin ink rules */
+.table > :not(caption) > * > * { --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none; }
+.table-striped > tbody > tr:nth-of-type(odd) > * { --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; }
+.table tbody td { border-bottom: 1px solid #111111; }
 
 /* ---------- Folded code ---------- */
 details.code-fold summary { color: #5A544A; font-size: 0.9rem; font-family: "Space Mono", monospace; }

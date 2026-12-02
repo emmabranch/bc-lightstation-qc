@@ -6,6 +6,7 @@ project:
     - data.qmd
     - quality-control.qmd
     - heatwave.qmd
+    - epidemiology.qmd
     - learned.qmd
   resources:
     - figures/*.png
@@ -28,6 +29,8 @@ website:
         text: Quality control
       - href: heatwave.qmd
         text: Heatwave
+      - href: epidemiology.qmd
+        text: Epidemiologist's view
       - href: learned.qmd
         text: What I learned
     right:

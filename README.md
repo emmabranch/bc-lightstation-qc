@@ -20,6 +20,7 @@ Companion project: [BC Salmon Explorer](https://emmabranch.shinyapps.io/bc-salmo
 - Never alters source values. Flags sit alongside the data, linked in the NetCDF with `ancillary_variables` and CF quality-flag standard names.
 - Writes CF-1.8 and ACDD-1.3 metadata, checked with the IOOS Compliance Checker (report in `docs/`).
 - Maps monthly SST anomalies across the 2014 to 2016 northeast Pacific marine heatwave: an animated map, a station-by-month heatmap, and an interactive map with year buttons and per-station popups.
+- Applies two methods from epidemiology: CUSUM outbreak detection on weekly anomalies, compared with the Hobday et al. (2016) marine heatwave definition, and a check for whether excluded months cluster in warm periods (informative missingness).
 
 ## Data and licences
 
@@ -62,6 +63,7 @@ Rscript R/02_qc.R
 Rscript R/03_write_outputs.R
 Rscript R/04_map.R
 Rscript R/06_banner.R
+Rscript R/07_surveillance.R
 compliance-checker --test=cf:1.8 --test=acdd:1.3 data/output/bc_lightstation_sst_qc.nc
 quarto render
 ```

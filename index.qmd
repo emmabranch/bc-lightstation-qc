@@ -71,11 +71,12 @@ This is a personal project, and I'm new to oceanographic data. These pages recor
 
 I'm an epidemiologist and data analyst, which mostly means I spend my time on the part of research nobody sees: cleaning, documenting, and looking after data so other people can actually trust it. I wanted to see how the ocean observing community deals with the same headaches, so I took an open dataset from CIOOS Pacific and worked through it using the community's own standards for quality control and metadata.
 
-The project has four parts:
+The project has five parts:
 
 - **[Quality control](quality-control.qmd)** using tests from the IOOS QARTOD manuals
 - **[Documentation](data.qmd#outputs-and-metadata)** as a CF and ACDD compliant NetCDF file, a CSV, and a data dictionary
 - **[Analysis](heatwave.qmd)** of the 2014 to 2016 northeast Pacific marine heatwave, as seen at BC lightstations
 - **[A reproducible workflow](data.qmd#how-to-reproduce)** in R, archived with a DOI
+- **[An epidemiologist's view](epidemiology.qmd)**: outbreak-detection methods applied to the heatwave, and a check for bias from missing data
 
 Along the way I kept notes on [what I learned](learned.qmd).

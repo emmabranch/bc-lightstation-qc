@@ -1,0 +1,66 @@
+---
+title: "An epidemiologist's view"
+---
+
+```{r}
+#| label: setup
+#| echo: false
+library(dplyr)
+st <- readr::read_csv("data/processed/surveillance_stations.csv", show_col_types = FALSE)
+ms <- readRDS("data/processed/missingness.rds")
+lead_median <- median(st$days_alarm_before_mhw, na.rm = TRUE)
+lead_range  <- range(st$days_alarm_before_mhw, na.rm = TRUE)
+before <- median(st$alarms_per_year_before)
+during <- median(st$alarms_per_year_during)
+pct <- function(x) sprintf("%.1f%%", x)
+```
+
+My day job is epidemiology, so I tried two methods from public health on this data: one for spotting outbreaks early, and one for checking whether missing data could bias the results.
+
+## Outbreak detection, for the ocean
+
+Disease surveillance systems watch weekly case counts and raise an alarm when they rise above what's expected. A common method is the **CUSUM** (cumulative sum) chart: it adds up how far each week sits above normal, and sounds an alarm when the running total passes a threshold. Small excesses that persist add up; one odd week doesn't.
+
+I applied the same method to weekly sea temperature anomalies at each lightstation, using 1991 to 2012 as the "normal" period. I then compared the alarm dates with the standard oceanographic definition of a **marine heatwave**: at least 5 days in a row above the 90th percentile for that time of year (Hobday et al., 2016).
+
+![](figures/surveillance_example.png){fig-alt="Weekly sea temperature anomaly at Amphitrite Point from 2013 to 2017, with weeks containing marine heatwave days shaded and CUSUM alarms marked as points. Alarms cluster in late 2014 to 2016, when the shading is densest."}
+
+- **Timing:** across the `r nrow(st)` stations, the first CUSUM alarm of the 2014 to 2016 heatwave came a median of `r abs(lead_median)` days `r if (lead_median >= 0) "before" else "after"` the first marine heatwave day, ranging from `r abs(lead_range[1])` days `r if (lead_range[1] >= 0) "before" else "after"` to `r abs(lead_range[2])` days `r if (lead_range[2] >= 0) "before" else "after"`.
+- **Alarm rate:** before 2013, the CUSUM raised a median of `r sprintf("%.1f", before)` alarms per station per year. From June 2014 to December 2016, it raised `r sprintf("%.1f", during)` per year.
+- **False alarms:** the alarms before 2013 are the method's background rate. Public health surveillance has the same trade-off: a lower threshold catches outbreaks sooner but raises more false alarms.
+
+So the two methods, built for very different problems, broadly agree on when the heatwave arrived. The CUSUM's alarm rate also rises clearly during the heatwave, without being told anything about heatwaves. It isn't a replacement for the Hobday definition, which is designed for marine heatwaves and is the standard in the field.
+
+```{r}
+#| label: station-table
+#| echo: false
+labels <- c(amphitrite_point_lightstation = "Amphitrite Point", bonilla_island_lightstation = "Bonilla Island",
+            chrome_island_lightstation = "Chrome Island", `departure_bay_(pbs)` = "Departure Bay (PBS)",
+            egg_island_lightstation = "Egg Island", entrance_island_lightstation = "Entrance Island",
+            kains_island_lightstation = "Kains Island", langara_island_lightstation = "Langara Island",
+            mcinees_island_lightstation = "McInnes Island", nootka_point_lightstation = "Nootka Point",
+            pine_island_lightstation = "Pine Island", race_rocks_lightstation = "Race Rocks")
+st |>
+  transmute(Station = coalesce(unname(labels[station]), station),
+            `First heatwave day` = format(first_mhw_day, "%d %b %Y"),
+            `First CUSUM alarm` = format(first_alarm, "%d %b %Y"),
+            `Alarms per year, before 2013` = sprintf("%.1f", alarms_per_year_before),
+            `Alarms per year, Jun 2014 to Dec 2016` = sprintf("%.1f", alarms_per_year_during)) |>
+  knitr::kable()
+```
+
+Settings: weekly means from weeks with at least 4 valid days, standardised against 1991 to 2012; reference value k = 0.5 and threshold h = 4 standard deviations, with the sum reset after each alarm. The code is in `R/07_surveillance.R`.
+
+## Could missing data bias the maps?
+
+The heatwave maps leave out any station-month with fewer than 15 valid daily values. In epidemiology, missing data are only harmless if they're missing for reasons unrelated to what you're measuring. If cold-water months were more often incomplete, for example, the maps would look warmer than reality.
+
+- **Excluded months:** `r pct(ms$pct_excluded_heatwave)` of station-months were excluded during the heatwave (September 2014 to June 2016), compared with `r pct(ms$pct_excluded_other)` at other times (Fisher's exact test, p = `r sprintf("%.2f", ms$fisher_p)`).
+- **Warm months:** each 1 °C of anomaly changed the odds of a month being excluded by a factor of `r sprintf("%.2f", ms$or_per_degree[["estimate"]])` (95% CI `r sprintf("%.2f", ms$or_per_degree[["low"]])` to `r sprintf("%.2f", ms$or_per_degree[["high"]])`), allowing for differences between stations.
+- **QC flags:** `r pct(ms$flag_rate_heatwave)` of values were flagged SUSPECT or FAIL during the heatwave, compared with `r pct(ms$flag_rate_other)` at other times, so the QC tests weren't removing unusual warm values.
+
+There's no clear sign that excluded months cluster in warm or cool periods. The check has limits: months with no values at all have no temperature to compare, so they can't be tested this way.
+
+## Reference
+
+- Hobday, A. J., et al. (2016). A hierarchical approach to defining marine heatwaves. *Progress in Oceanography*, 141, 227–238. <https://doi.org/10.1016/j.pocean.2015.12.014>
