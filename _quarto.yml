@@ -30,7 +30,7 @@ website:
       - href: heatwave.qmd
         text: Heatwave
       - href: epidemiology.qmd
-        text: Epidemiologist's view
+        text: Epidemiology
       - href: learned.qmd
         text: What I learned
     right:

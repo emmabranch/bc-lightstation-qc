@@ -69,3 +69,8 @@ details.code-fold summary { color: #5A544A; font-size: 0.9rem; font-family: "Spa
 .hero-full::before {
   background: linear-gradient(100deg, rgba(var(--eb-hero-shade), 0.97) 0%, rgba(var(--eb-hero-shade), 0.9) 48%, rgba(var(--eb-hero-shade), 0.06) 100%);
 }
+
+/* Keep each menu link on one line wherever the full menu fits (1,260 px and up) */
+@media (min-width: 1260px) {
+  .navbar .nav-link { white-space: nowrap; }
+}
