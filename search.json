@@ -102,7 +102,7 @@
     "href": "index.html",
     "title": "BC lightstation sea temperatures. Checked, documented, and mapped.",
     "section": "",
-    "text": "Personal data project by Emma Branch · R · Quarto · CIOOS open data\n\n\nQuality control, metadata, and the 2014 to 2016 marine heatwave, using daily data from British Columbia’s lightstations and the ocean observing community’s own standards.\nExplore the heatwave map How I did it Code on GitHub\nBackground: coast-wide average sea surface temperature anomaly at 12 lightstations, one stripe per month, January 1991 to August 2026. Red is warmer than the 1991 to 2020 average and blue is cooler.\n12\nlightstations with 80% or more coverage of 1991 to 2020\n\n\n140,705\ndaily observations, 1991 to 2026\n\n\n4\nQARTOD tests, tuned and unit-tested\n\n\n1.1%\nof values flagged SUSPECT or FAIL; none altered\n\n\n+2.9°C\npeak monthly anomaly (McInnes Island, February 2015)"
+    "text": "Portfolio project · R · Quarto · CIOOS open data\n\n\nQuality control, metadata, and the 2014 to 2016 marine heatwave, using daily data from British Columbia’s lightstations and the ocean observing community’s own standards.\nExplore the heatwave map How I did it Code on GitHub\nBackground: coast-wide average sea surface temperature anomaly at 12 lightstations, one stripe per month, January 1991 to August 2026. Red is warmer than the 1991 to 2020 average and blue is cooler.\n12\nlightstations with 80% or more coverage of 1991 to 2020\n\n\n140,705\ndaily observations, 1991 to 2026\n\n\n4\nQARTOD tests, tuned and unit-tested\n\n\n1.1%\nof values flagged SUSPECT or FAIL; none altered\n\n\n+2.9°C\npeak monthly anomaly (McInnes Island, February 2015)"
   },
   {
     "objectID": "index.html#why-i-did-this",
