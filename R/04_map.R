@@ -120,6 +120,13 @@ anim <- animate(p_map, nframes = n_distinct(anom$month_date), fps = 4,
                 renderer = gifski_renderer())
 anim_save("figures/sst_anomaly_2013_2017.gif", anim)
 
+# The same animation as an MP4 video. The site shows this version because a
+# video can be paused (on hover, or with its controls); a GIF cannot.
+anim_mp4 <- animate(p_map, nframes = n_distinct(anom$month_date), fps = 4,
+                    width = 800, height = 800, res = 110, device = "ragg_png", bg = eb_col$paper,
+                    renderer = av_renderer())
+anim_save("figures/sst_anomaly_2013_2017.mp4", anim_mp4)
+
 # ---- Static heatmap: stations ordered north to south ------------------------
 p_heat <- anom |>
   mutate(station_label = reorder(station_label, latitude)) |>

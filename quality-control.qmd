@@ -44,7 +44,7 @@ readr::read_csv("data/processed/qc_summary.csv", show_col_types = FALSE) |>
   knitr::kable(format.args = list(big.mark = ","))
 ```
 
-![Race Rocks, 2014 to 2016, coloured by aggregate flag](figures/qc_race_rocks_lightstation.png)
+![Race Rocks, 2014 to 2016, coloured by aggregate flag](figures/qc_race_rocks_lightstation.png){fig-alt="Time series of daily sea surface temperature at Race Rocks lightstation, 2014 to 2016, with each point coloured by its aggregate QARTOD flag."}
 
 About 1% of values were flagged: 1,484 SUSPECT and 35 FAIL out of roughly 140,700 observations. Two findings stood out:
 

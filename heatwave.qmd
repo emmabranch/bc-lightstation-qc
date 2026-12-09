@@ -16,11 +16,33 @@ build_interactive_map()
 
 ## Month by month
 
-![Monthly SST anomaly, 2013 to 2017](figures/sst_anomaly_2013_2017.gif)
+```{=html}
+<figure class="figure eb-anim">
+  <!-- Video rather than GIF so it can be paused: it pauses while the pointer is over it,
+       has its own controls, and does not autoplay for people who prefer reduced motion -->
+  <video id="sst-anim" src="figures/sst_anomaly_2013_2017.mp4" muted loop playsinline controls
+         style="width:100%;max-width:800px;display:block;border:2px solid #111111;"
+         aria-label="Animated map of monthly sea surface temperature anomalies at BC lightstations, January 2013 to December 2017. Red is warmer than the 1991 to 2020 average and blue is cooler."></video>
+  <figcaption>Monthly SST anomaly, 2013 to 2017. Hover over the map to pause it.</figcaption>
+</figure>
+<script>
+(function () {
+  var v = document.getElementById("sst-anim");
+  if (!v) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var userPaused = reduce;
+  if (!reduce) { v.play().catch(function () {}); }
+  v.addEventListener("pause", function () { if (!v.matches(":hover")) userPaused = true; });
+  v.addEventListener("play", function () { userPaused = false; });
+  v.addEventListener("mouseenter", function () { if (!v.paused) { v.pause(); userPaused = false; } });
+  v.addEventListener("mouseleave", function () { if (!userPaused) v.play().catch(function () {}); });
+})();
+</script>
+```
 
 ## All stations at a glance
 
-![Station by month, north at top](figures/sst_anomaly_heatmap.png)
+![Station by month, north at top](figures/sst_anomaly_heatmap.png){fig-alt="Heatmap with one row per lightstation, ordered north to south, and one column per month from 2013 to 2017, coloured by sea surface temperature anomaly. Warm colours dominate from autumn 2014 to 2016."}
 
 At nearly every station, 2013 and early 2014 were close to normal, with a cool spell in early 2014. From around autumn 2014, warm anomalies appeared almost everywhere at once. They were strongest in the winter of 2014 to 2015, reaching about +3 °C at McInnes Island, and persisted through 2015 and into 2016, with another strong warm spell in spring 2016. Most stations were back near normal by early 2017, after a final warm month in November 2016.
 

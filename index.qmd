@@ -36,7 +36,7 @@ peak     <- anom |> filter(month_date >= as.Date("2014-01-01"), month_date < as.
 
 Quality control, metadata, and the 2014 to 2016 marine heatwave, using daily data from British Columbia's lightstations and the ocean observing community's own standards.
 
-[Explore the heatwave map](heatwave.qmd#explore-by-year){.btn .btn-accent} [How I did it](quality-control.qmd){.btn .btn-ghost}
+[Explore the heatwave map](heatwave.qmd#explore-by-year){.btn .btn-accent} [How I did it](quality-control.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/bc-lightstation-qc){.btn .btn-ghost}
 
 [Background: coast-wide average sea surface temperature anomaly at 12 lightstations, one stripe per month, January 1991 to `r last_obs`. Red is warmer than the 1991 to 2020 average and blue is cooler.]{.hero-note}
 

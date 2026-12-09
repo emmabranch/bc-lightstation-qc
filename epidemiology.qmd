@@ -49,7 +49,7 @@ st |>
   knitr::kable()
 ```
 
-Settings: weekly means from weeks with at least 4 valid days, standardised against 1991 to 2012; reference value k = 0.5 and threshold h = 4 standard deviations, with the sum reset after each alarm. The code is in `R/07_surveillance.R`.
+Settings: weekly means from weeks with at least 4 valid days, standardized against 1991 to 2012; reference value k = 0.5 and threshold h = 4 standard deviations, with the sum reset after each alarm. The code is in `R/07_surveillance.R`.
 
 ## Could missing data bias the maps?
 

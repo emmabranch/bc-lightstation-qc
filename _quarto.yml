@@ -10,6 +10,7 @@ project:
     - learned.qmd
   resources:
     - figures/*.png
+    - figures/*.mp4
     - images/motif.svg
 
 website:
