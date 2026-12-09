@@ -30,7 +30,7 @@ peak     <- anom |> filter(month_date >= as.Date("2014-01-01"), month_date < as.
 
 :::: {.hero-inner}
 
-[Personal data project by Emma Branch · R · Quarto · CIOOS open data]{.eyebrow}
+[Portfolio project · R · Quarto · CIOOS open data]{.eyebrow}
 
 # BC lightstation sea temperatures. [Checked, documented, and mapped.]{.accent}
 
