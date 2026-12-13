@@ -12,6 +12,7 @@ Imports:
     htmltools,
     knitr,
     leaflet,
+    ragg,
     readr,
     rerddap,
     rmarkdown,
