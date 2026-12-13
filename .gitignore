@@ -12,3 +12,10 @@ data/processed/*.rds
 
 PLAN.md
 .DS_Store
+
+# Small derived files the site pages read; kept so the site builds from a clean copy
+!data/processed/missingness.rds
+!data/processed/flagged.rds
+
+# Local copy of the monthly build check output
+_check/

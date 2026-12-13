@@ -1,5 +1,7 @@
 # BC lightstation sea temperatures: quality control, documentation, and the 2014 to 2016 marine heatwave
 
+[![Monthly build check](https://github.com/emmabranch/bc-lightstation-qc/actions/workflows/monthly-check.yml/badge.svg)](https://github.com/emmabranch/bc-lightstation-qc/actions/workflows/monthly-check.yml)
+
 [![DOI](https://zenodo.org/badge/1461879521.svg)](https://doi.org/10.5281/zenodo.24326157)
 
 Daily sea surface temperature (SST) from British Columbia lightstations, pulled from the [CIOOS Pacific ERDDAP](https://data.cioospacific.ca/erddap/tabledap/BCSOP_daily.html) server, annotated with automated quality control flags adapted from the IOOS [QARTOD](https://ioos.noaa.gov/project/qartod/) manuals, and published as a CF/ACDD-compliant NetCDF file, a tidy CSV, and a data dictionary.
